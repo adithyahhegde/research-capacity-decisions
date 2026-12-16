@@ -1,43 +1,30 @@
-# Source register — initial leads
+# Source register — updated after Batch 1 (16 December 2026)
 
-This is a lead register, not a declaration that all files have been downloaded or validated. The agent must verify each source and update the status with exact retrieval date, actual file/schema inspection and limitations.
+Status labels distinguish portal/catalogue verification from raw-file inspection.
 
-| Source | Purpose | Initial lead / location | Initial status | Verification still required |
+| Source | Purpose | Canonical URL | Verified facts | Status / unresolved |
 |---|---|---|---|---|
-| Bureau of Energy Efficiency (BEE) / Ministry of Power public EV charging inventory | Charging site, operator, location, charger/connector ratings | Dataful catalogue: https://dataful.in/ (search exact title “EV Public Charging Stations”; catalogue describes 39,641 records, 15 columns, snapshot 26 Oct 2025) | Catalogue lead identified | Find official upstream file/API, download file, inspect records, coordinates, duplicates, Bengaluru coverage, licence and temporal fields |
-| VAHAN / MoRTH | EV registrations | https://vahan.parivahan.gov.in/vahan4dashboard/ | Official portal identified | Verify public report filters, Karnataka/RTO/month granularity, downloadable options, EV category definitions, date-range limits |
-| Karnataka vehicle registration statistics | Cross-check EV registrations and RTO coverage | Karnataka Open Government Data portal: https://data.karnataka.gov.in/ | Portal lead identified | Locate exact EV registration files and compare with VAHAN |
-| Central Electricity Authority (CEA) | EV charging electricity consumption | https://cea.nic.in/ | Official report archive lead identified | Retrieve exact monthly reports/Excel, variables, utility/state coverage, periods and gaps |
-| BESCOM | Bengaluru-area EV charger count and electricity use | BESCOM / Karnataka data portal | Historical FY2020-21 to FY2022-23 catalogue lead identified | Locate exact source URL and CSV, inspect geography/definitions and confirm whether observations relate to public chargers only |
-| Greater Bengaluru Authority (GBA) | Current ward and corporation boundaries | https://gba.karnataka.gov.in/ | Current 369-ward mapping lead identified | Obtain official KML/shapefile/geojson and publication date; reconcile with previous BBMP boundaries |
-| Census of India | Population and household context | https://censusindia.gov.in/ | Official source identified | Select appropriate Bengaluru geography and document 2011 vintage |
-| WorldPop | Gridded population estimates | https://www.worldpop.org/ | India 2025 ~100m grid lead identified | Download exact raster, inspect metadata/resolution/CRS/licence and compare to census |
-| OpenStreetMap / Geofabrik | Road networks, POIs, parking, services | https://download.geofabrik.de/asia/india.html | Open data source identified | Extract Greater Bengaluru, document ODbL attribution and completeness limitations |
-| Bangalore Development Authority | Land use and planning context | https://www.bdabangalore.org/ | Revised Master Plan 2031 lead identified | Find downloadable maps, georeference feasibility and applicability after GBA changes |
-| KERC | EV charging tariff and electricity tariff | https://kerc.karnataka.gov.in/ | Official regulator identified | Retrieve current tariff order and applicable EV charging tariff category/demand charges |
-| Ministry of Power charging guidelines | Policy targets, data obligations, station definitions | https://powermin.gov.in/ | Final guidelines dated 17 Sep 2024 identified | Obtain final signed PDF, distinguish final text from earlier draft and quote exact reporting obligations |
-| OCPP | Charger-to-CSMS data model and telemetry | https://www.openchargealliance.org/ | Standards body identified | Verify current OCPP version and relevant transaction, meter, status and diagnostics fields |
-| OCPI | Roaming/location/session/tariff information exchange | https://evroaming.org/ | Standards body identified | Verify current version, module definitions and what is typically public vs partner-only |
-| Charging point operators (CPOs) | Session records, energy, availability, faults, price and economics | Identify Bengaluru operators from official inventories | Access not established | Find operator data-sharing contacts and public APIs; do not claim access until tested |
+| BEE / Ministry of Power public charging inventory | Public charging infrastructure snapshot | https://www.beeindia.gov.in/show_content.php?lang=1&level=2&lid=67&ls_id=345 | Official page lists “EV Public Charging Stations Data till 26th October 2025”, PDF 7.4 MB. BEE page identifies BEE as Central Nodal Agency. | Official listing verified; PDF not downloaded/parsed. Row count, fields, coordinate quality, duplicates, GBA subset and licence need raw inspection. |
+| Dataful Karnataka VAHAN-derived registrations | EV adoption by RTO/month | https://dataful.in/datasets/20379/ | Catalogue: 1,094,886 rows, 10 columns, 2014–2026; monthly refresh, updated 2 Dec 2026; granularity year/month/state/RTO; 67 RTOs, 2,037 makers, 30 fuel labels. Schema and sample visible. | Catalogue metadata/sample verified; raw CSV not downloaded. RTO-level only, not ward-level. |
+| VAHAN public dashboard | Official cross-check | https://www.analytics.parivahan.gov.in/analytics/publicdashboard/vahan?lang=en | Public dashboard exposes registration period, state, RTO, fuel/emission, maker and vehicle category filters. | Exact reproducible extraction and data download workflow needs testing. |
+| CEA EV charging consumption archive | Monthly public charging electricity by utility/DISCOM | https://www.cea.nic.in/reports/dashboardView?headingId=107&lang=en&source=archive&subHeadingId=1003&subSubHeadingId=10015&title=Electric+Vehicle+Charging+Station+%2F+Power+Consumption | Archive lists reports across 2022/23–2026, including monthly 2024–26 reports. | Official archive verified; individual report files not downloaded/parsed. Exact row schema and Karnataka/BESCOM coverage need extraction. |
+| CEA Annual Report 2025–26 | Context for reporting completeness | https://www.cea.nic.in/api/dashboardReports/download-pdf/en/f9a0e60c-b7b8-4f0b-97a2-cea144f3a4e9 | Report states data received from 53 major DISCOMs; 1,111.08 MU reported for 1 Apr–31 Dec 2025 and missing utility submissions mean actual total is higher. | Official report statement verified; not station-level data. |
+| BESCOM EV consumption | Historical utility-level charging data | https://www.data.opencity.in/dataset/bescom-ev-consumption-data | OpenCity catalogue describes CSV, number of chargers and total units FY2020–21 to FY2022–23; BESCOM jurisdiction includes surrounding areas. Catalogue marks Other (Public Domain). | Dataset page/resource could not be opened; CSV not inspected. Exact geography, schema, units and licence need checking. |
+| Karnataka Open Data portal | Additional registration/context datasets | https://data.karnataka.gov.in/ | Portal identified. | Exact matching EV dataset not verified in Batch 1. |
 
-## Required fields for every source
-- Canonical source URL and upstream data owner.
-- Catalogue/portal URL if different from upstream.
-- File/API name, format, version and retrieval date.
-- Publication date, reference date and time coverage.
-- Geographic coverage and lowest reliable spatial unit.
-- Row count, column count, unique IDs and duplicate rate.
-- Missingness and coordinate validity.
-- Licence, terms of use and attribution.
-- Join keys and compatible datasets.
-- Data limitations and permitted research uses.
-- Download script or reproducible manual steps, where permitted.
+## Access date
+All source-page checks above: 16 December 2026.
+
+## Acquisition limitations
+The web research interface exposed official pages and Dataful metadata but not stable direct resource URLs for the BEE PDF, Dataful CSV, CEA monthly reports or BESCOM CSV. A direct HTTP download attempt from the execution runtime failed DNS resolution. No raw files were therefore represented as downloaded or inspected.
+
+## Required follow-up
+Obtain the actual BEE PDF, VAHAN-derived CSV/Parquet, selected CEA monthly report files and BESCOM CSV in an environment with working download access. Record checksums and run row-level quality checks before using them in analysis.
 
 ## Interpretation safeguards
 - A listed station is not necessarily commissioned, public-accessible or currently operational.
-- A connector is not necessarily a separate charging site or EVSE.
-- Nameplate power is not actual power delivered.
-- EV registrations by RTO are not ward-level EV ownership.
-- Electricity consumption aggregated by DISCOM is not station-level charging utilisation.
-- Availability status is not historical uptime.
+- A connector is not necessarily a separate site or EVSE.
+- Nameplate power is not actual delivered power.
+- RTO registrations are not ward-level ownership.
+- CEA/DISCOM or BESCOM aggregate electricity is not station-level utilisation.
 - Charger inventory divided by registered EVs is not proof of underutilisation or unmet demand.
