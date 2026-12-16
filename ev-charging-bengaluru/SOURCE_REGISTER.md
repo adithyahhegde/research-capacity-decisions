@@ -28,3 +28,18 @@ Obtain the actual BEE PDF, VAHAN-derived CSV/Parquet, selected CEA monthly repor
 - RTO registrations are not ward-level ownership.
 - CEA/DISCOM or BESCOM aggregate electricity is not station-level utilisation.
 - Charger inventory divided by registered EVs is not proof of underutilisation or unmet demand.
+
+
+## Batch 2 spatial/contextual sources (16 December 2026)
+
+| Source | Canonical URL | Verified metadata | Status / unresolved |
+|---|---|---|---|
+| GBA 369-ward KML | https://data.opencity.in/dataset/gba-wards-delimitation-2025 | Final 369-ward map notified 19 Nov 2025; Dec 2025 KML includes ward-name changes effective 1 Dec 2025. | Catalogue verified; KML not parsed; geometry/CRS/attributes unverified. |
+| GBA KML resource | https://data.opencity.in/dataset/863209cb-4ced-4f51-b5c5-156939c50922/resource/dbe57ae6-a72f-426e-917b-e55b3b22a87b | KML, 3.5 MiB, metadata updated 25 Nov 2025, source GBA, Public Domain catalogue licence. | Resource metadata verified; raw file not inspected. |
+| GBA notification | https://data.opencity.in/dataset/0e306495-0031-43b9-b7cb-e30ba37ce595/resource/c1417295-c4ba-480b-9d2c-d9ea02e30a60/download/bcc-central-udd-289-bbs-2025-dated-19-11-2025.pdf | Notification UDD 289 BBS 2025 dated 19 Nov 2025; five corporations; delimitation based on 2011 Census. | Search-indexed text verified; local PDF inspection not done. |
+| WorldPop India 2025 | https://hub.worldpop.org/geodata/summary?id=73803 | 2025 constrained population, approx 100m GeoTIFF; DOI 10.5258/SOTON/WP00839. | Metadata verified; raster not downloaded. |
+| WorldPop API | https://api.worldpop.org/v3/documentation | Polygon-clipped GeoTIFF; 100m/1km; Float32 EPSG:4326; nodata -99999; people per cell. | Docs verified; no API request made. CC BY 4.0: https://www.worldpop.org/faq/. |
+| OSM / Geofabrik | https://download.geofabrik.de/asia/india/index.html | Daily India PBF about 1.6 GB; regional extracts available. ODbL. | Download route verified; no extract parsed. Licence: https://www.openstreetmap.org/copyright. |
+| BDA RMP 2031 | https://data.opencity.in/dataset/bda-revised-master-plan-2031 | Existing/proposed land-use planning-district PDFs and zoning resources; catalogue updated 27 Nov 2025. | Catalogue verified; maps not georeferenced; licence unspecified. |
+
+All source checks: 16 Dec 2026. See batches/batch-02-spatial-contextual-data.md for limitations and validation protocol.
