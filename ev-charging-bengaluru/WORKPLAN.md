@@ -21,11 +21,13 @@ The hourly research agent must complete exactly one substantial, self-contained 
 - Deliverable: batches/batch-02-spatial-contextual-data.md.
 
 ## Batch 3 — EV charging system operations and data model
-- Research how public charging sites, EVSEs, connectors, charging sessions, CPOs, CSMS, electricity meters, tariffs, payments and maintenance work.
-- Use authoritative OCPP/OCPI standards and Indian regulatory documents.
-- Map each research variable to the system or record that generates it.
-- Specify required fields for sessions, meter readings, charger status, fault/maintenance events, site connection/contract demand and tariffs.
-- Clearly separate data technically generated, legally reported, publicly exposed and accessible only with permission.
+- [x] Explain site/station/EVSE/connector/session/CPO/CSMS/eMSP/utility entities and operational flow.
+- [x] Review OCPP 1.6 and 2.0.1 transaction, meter, status, monitoring and device-model capabilities.
+- [x] Review OCPI modules and current version status; distinguish CPO–CSMS from CPO–eMSP exchanges.
+- [x] Verify relevant clauses in the final Ministry of Power 17 Sep 2024 guidelines, including BEE/CNA, public information, APIs and annual energy sold per EV charger.
+- [x] Map session, meter, status, fault/maintenance, tariff, grid and financial fields to likely system of record.
+- [x] Define metrics and minimum fields, privacy controls and public-data vs permission-only classification.
+- Deliverables: batches/batch-03-charging-operations-data-model.md, data_dictionary/batch-03-operational-data-field-matrix.md.
 
 ## Batch 4 — Operational data-access feasibility
 - Identify formal data-access routes to BEE/Central Nodal Agency, Karnataka State Nodal Agency, BESCOM and relevant CPOs.
@@ -56,7 +58,7 @@ The hourly research agent must complete exactly one substantial, self-contained 
 ## Completion log
 - [x] Batch 1 — Core datasets (catalogue/portal audit completed; raw-file inspection explicitly deferred)
 - [x] Batch 2 — Spatial/contextual data (source and metadata feasibility completed; raw GIS validation outstanding)
-- [ ] Batch 3 — Charging operations data model
+- [x] Batch 3 — Charging operations data model
 - [ ] Batch 4 — Data access feasibility
 - [ ] Batch 5 — Literature and gap
 - [ ] Batch 6 — Analytical design
