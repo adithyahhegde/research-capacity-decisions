@@ -12,10 +12,13 @@ The hourly research agent must complete exactly one substantial, self-contained 
 - Deliverables: `batches/batch-01-core-datasets-audit.md`, `batches/batch-01-acquisition-validation.md`, `data_dictionary/batch-01-core-dataset-dictionary.md`.
 
 ## Batch 2 — Spatial and contextual datasets
-- Obtain Greater Bengaluru Authority's current administrative boundary/ward files, road network, population grid/census data and relevant land-use/POI data.
-- Establish boundary vintage, coordinate reference systems, licensing/attribution conditions and join feasibility.
-- Compare GBA 369-ward geography with older BBMP/BDA/VAHAN geographies.
-- Produce a spatial data inventory, reproducible acquisition instructions and a boundary-crosswalk risk assessment.
+- [x] Identify final GBA 369-ward KML and later name-change version; record official notification and resource metadata.
+- [x] Identify WorldPop 2025 100m raster, CRS, cell semantics and CC BY 4.0 terms.
+- [x] Identify OSM/Geofabrik road and POI acquisition routes and ODbL obligations.
+- [x] Identify BDA RMP 2031 planning-district land-use resources and licence limitation.
+- [x] Produce boundary reconciliation, join protocol, analysis feasibility and acquisition checklist.
+- [ ] Raw KML/GeoTIFF/PBF/PDF downloads and geometry/raster/network validation remain prerequisites before empirical analysis.
+- Deliverable: batches/batch-02-spatial-contextual-data.md.
 
 ## Batch 3 — EV charging system operations and data model
 - Research how public charging sites, EVSEs, connectors, charging sessions, CPOs, CSMS, electricity meters, tariffs, payments and maintenance work.
@@ -52,7 +55,7 @@ The hourly research agent must complete exactly one substantial, self-contained 
 
 ## Completion log
 - [x] Batch 1 — Core datasets (catalogue/portal audit completed; raw-file inspection explicitly deferred)
-- [ ] Batch 2 — Spatial/contextual data
+- [x] Batch 2 — Spatial/contextual data (source and metadata feasibility completed; raw GIS validation outstanding)
 - [ ] Batch 3 — Charging operations data model
 - [ ] Batch 4 — Data access feasibility
 - [ ] Batch 5 — Literature and gap
