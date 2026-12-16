@@ -43,3 +43,23 @@ Obtain the actual BEE PDF, VAHAN-derived CSV/Parquet, selected CEA monthly repor
 | BDA RMP 2031 | https://data.opencity.in/dataset/bda-revised-master-plan-2031 | Existing/proposed land-use planning-district PDFs and zoning resources; catalogue updated 27 Nov 2025. | Catalogue verified; maps not georeferenced; licence unspecified. |
 
 All source checks: 16 Dec 2026. See batches/batch-02-spatial-contextual-data.md for limitations and validation protocol.
+
+
+## Batch 3 standards and operational data sources (16 December 2026)
+
+| Source | Canonical URL | Verified content | Research interpretation / limitation |
+|---|---|---|---|
+| Ministry of Power final EVCI Guidelines 2024 | https://powermin.gov.in/static/uploads/2025/08/5804f7f17e764f9ba1951183379b8e31.pdf | Issued 17 Sep 2024; defines CPO, CMS, EVCI, EVSE, PCS, OCPP and OCPI; BEE as CNA; SNA role; public display requirements; non-confidential open APIs; annual energy sold per EV charger to national database. | Annual energy reporting does not imply public historical session logs, status histories, fault logs or financial data. |
+| OCPP 2.0.1 specification introduction | https://ocpp-spec.org/docs/ocpp_2_0/introduction/intro/ | Defines Charging Station, EVSE, CSMS and open station-to-CSMS protocol; OCPP 2.0.1 supersedes 2.0. | Protocol capability only; CPO implementation/version not established. |
+| OCPP 2.0 basic implementation | https://ocpp-spec.org/docs/ocpp_2_0/introduction/basic-implementation/ | Maps basic transaction mechanism to TransactionEvent, availability to StatusNotification and transaction meter values to TransactionEvent. | Informative guide, not evidence every operator uses all messages. |
+| OCPP 2.0.1 architecture/device model | https://ocpp-spec.org/docs/category/architecture-and-topology/ | Device model describes Charging Station–EVSE–Connector hierarchy. | Vendor topology and physical connector arrangement must be validated. |
+| OCPP 1.6 JSON schemas | https://ocpp-spec.org/schemas/v1.6/ | Schema examples expose StartTransaction, MeterValues, StatusNotification, StopTransaction, timestamps, meter values and status/error fields. | OCPP 1.6 differs from 2.0.1; retain source version and normalize carefully. |
+| Open Charge Alliance signed meter values application note | https://openchargealliance.org/wp-content/uploads/2025/02/signed_meter_values-v10.pdf | Version 1.0 dated 10 Feb 2025; describes signed meter values in OCPP 1.6, 2.0.1 and 2.1; explains start/end and intermediate meter value configuration. | Meter sampling/signing depends on hardware/configuration; this is not proof of Indian CPO implementation or Indian legal requirements. |
+| EVRoaming Foundation OCPI overview | https://evroaming.org/ocpi/ | Describes CPO–eMSP exchange; location, status, tariff, session, CDR, token, remote command and smart-charging functionality; page lists OCPI 2.3.0 current. | OCPI is not OCPP; actual Indian operator version and public endpoint unknown. |
+| EVRoaming Foundation OCPI downloads | https://evroaming.org/ocpi-downloads/ | Lists OCPI 2.2.1 released specification and 2.3.0 resources; OCPI 3.0 described as draft/pending review. | Version status can evolve; confirm the version used by each operator before requesting exports. |
+
+## Batch 3 access date and status
+- Source checks: 16 December 2026.
+- Technical/data-model review completed.
+- No Bengaluru CPO-specific protocol version, CSMS retention policy, API credentials, historical operational feed or data-sharing permission has been verified.
+- Detailed system entities, field-level schema, metrics, availability classifications and research implications are documented in batches/batch-03-charging-operations-data-model.md and data_dictionary/batch-03-operational-data-field-matrix.md.
